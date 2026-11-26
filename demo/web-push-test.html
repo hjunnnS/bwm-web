@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c36">
+<link rel="manifest" href="./web-push-test/manifest.webmanifest"><link rel="apple-touch-icon" href="./web-push-test/icon-192.png"><link rel="stylesheet" href="./web-push-test/style.css"><title>WebBase Voice · 통화 알림 테스트</title>
+<main><header><img src="./web-push-test/icon-192.png" width="44" height="44" alt=""> WebBase Voice</header>
+<section id="setup"><h1>통화 알림 받기</h1><p id="guide">휴대폰을 잠가 둔 상태에서 맥이 보낸 통화 신청 알림을 받아 보세요.</p>
+<button id="subscribe" disabled>알림 허용하기</button>
+<div id="paired" hidden><h2>맥과 연결하기</h2><p>아래 정보를 복사해 맥의 발송 화면에 붙여 넣으세요. 이 정보는 개인 기기 간에만 전달하세요.</p>
+<textarea id="token" readonly aria-label="이 기기의 수신 정보"></textarea><button id="copy">수신 정보 복사</button></div></section>
+<section id="invite" hidden><h1>통화 신청이 왔어요</h1><p>봄비님이 대화를 신청했어요.</p><button id="accept">테스트 통화 받기</button><button class="secondary" id="dismiss">닫기</button></section>
+<p id="status" role="status"></p></main><script src="./web-push-test/app.js"></script></html>

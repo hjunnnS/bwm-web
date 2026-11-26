@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>WebBase Voice · 발송</title><main><header>WebBase Voice · 맥 발송 화면</header><h1>테스트 알림 보내기</h1><p>휴대폰에서 복사한 수신 정보를 붙여 넣고 휴대폰을 잠그세요.</p><textarea id="data" aria-label="휴대폰 수신 정보" placeholder="휴대폰 수신 정보"></textarea><button id="send">통화 신청 보내기</button><p role="status" id="result"></p></main><script>
+document.querySelector('#send').onclick=async function(){
+ this.disabled=true;
+ const result=document.querySelector('#result');
+ try{
+ const sub=JSON.parse(document.querySelector('#data').value);
+ result.textContent='발송 중…';
+ const r=await fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
+ result.textContent=await r.text();
+ }catch{result.textContent='수신 정보 전체를 복사했는지 확인하세요.';}
+ finally{this.disabled=false;}
+};
+</script></html>

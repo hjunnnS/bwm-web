@@ -1,0 +1,23 @@
+{
+  "id": "../web-push-test.html",
+  "name": "WebBase Voice · 통화 테스트",
+  "short_name": "WebBase Voice",
+  "lang": "ko",
+  "start_url": "../web-push-test.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#ecf3f1",
+  "theme_color": "#102c36",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
