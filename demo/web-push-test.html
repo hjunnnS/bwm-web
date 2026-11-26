@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c36">
-<link rel="manifest" href="./web-push-test/manifest.webmanifest"><link rel="apple-touch-icon" href="./web-push-test/icon-192.png"><link rel="stylesheet" href="./web-push-test/style.css"><title>WebBase Voice · 통화 알림 테스트</title>
-<main><header><img src="./web-push-test/icon-192.png" width="44" height="44" alt=""> WebBase Voice</header>
-<section id="setup"><h1>통화 알림 받기</h1><p id="guide">휴대폰을 잠가 둔 상태에서 맥이 보낸 통화 신청 알림을 받아 보세요.</p>
+<link rel="manifest" href="./web-push-test/manifest.webmanifest"><link rel="apple-touch-icon" href="./web-push-test/icon-192.png"><link rel="stylesheet" href="./web-push-test/style.css"><title>웹 notification test</title>
+<main><header><img src="./web-push-test/icon-192.png" width="44" height="44" alt=""> 웹 notification test</header>
+<section id="setup"><h1>통화 알림 받기</h1><p id="guide">잠금 화면에서 통화 신청 알림을 받아 보세요.</p>
 <button id="subscribe" disabled>알림 허용하기</button>
-<div id="paired" hidden><h2>맥과 연결하기</h2><p>아래 정보를 복사해 맥의 발송 화면에 붙여 넣으세요. 이 정보는 개인 기기 간에만 전달하세요.</p>
-<textarea id="token" readonly aria-label="이 기기의 수신 정보"></textarea><button id="copy">수신 정보 복사</button></div></section>
+</section>
 <section id="invite" hidden><h1>통화 신청이 왔어요</h1><p>봄비님이 대화를 신청했어요.</p><button id="accept">테스트 통화 받기</button><button class="secondary" id="dismiss">닫기</button></section>
-<p id="status" role="status"></p></main><script src="./web-push-test/app.js"></script></html>
+<p id="status" role="status"></p><section aria-labelledby="chat-title" id="chat">
+<h2 id="chat-title">기기 간 채팅</h2>
+<p>초대 링크를 다른 기기에서 열면 같은 방에서 대화할 수 있어요. 메시지는 ntfy.sh를 통해 전달됩니다. 테스트 문구만 입력하세요.</p>
+<button class="secondary" id="share" type="button">초대 링크 복사</button>
+<input id="link" aria-label="채팅방 초대 링크" readonly hidden>
+<p id="connection" role="status">채팅방에 연결 중…</p>
+<div id="messages" role="log" aria-label="대화 내용"><p id="empty">첫 메시지를 보내 보세요.</p></div>
+<form id="compose"><label for="message">메시지</label><div><input id="message" maxlength="400" required autocomplete="off" placeholder="메시지 입력"><button id="send" disabled>보내기</button></div></form>
+</section></main><script src="./web-push-test/app.js"></script><script src="./web-push-test/chat.js"></script></html>

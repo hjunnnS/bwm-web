@@ -1,7 +1,7 @@
 {
   "id": "../web-push-test.html",
-  "name": "WebBase Voice · 통화 테스트",
-  "short_name": "WebBase Voice",
+  "name": "웹 notification test",
+  "short_name": "웹 notification test",
   "lang": "ko",
   "start_url": "../web-push-test.html",
   "scope": "../",
