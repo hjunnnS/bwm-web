@@ -1,12 +1,6 @@
 (() => {
   const byId = id => document.getElementById(id);
-  const roomPattern = /^#room=([a-f0-9-]{36})$/;
-  const fromLink = location.hash.match(roomPattern);
-  const room = fromLink?.[1] || crypto.randomUUID();
-  if (!fromLink) history.replaceState(null, '', location.pathname + location.search + '#room=' + room);
-  window.addEventListener('hashchange', () => location.reload());
-  const invitation = location.origin + location.pathname + '#room=' + room;
-  const endpoint = 'https://ntfy.sh/bwm-chat-' + room;
+  const endpoint = 'https://ntfy.sh/' + window.testChatTopic;
   const sender = sessionStorage.getItem('bwm-chat-device') || crypto.randomUUID();
   sessionStorage.setItem('bwm-chat-device', sender);
   const seen = new Set();
@@ -17,17 +11,6 @@
   let connected = false;
   let sending = false;
   const refresh = () => { send.disabled = sending || !connected || !input.value.trim(); };
-  byId('share').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(invitation);
-      byId('share').textContent = '초대 링크 복사됨';
-    } catch {
-      const field = byId('link');
-      field.value = invitation;
-      field.hidden = false;
-      field.select();
-    }
-  };
   function display(event) {
     if (seen.has(event.id) || typeof event.message !== 'string') return;
     let data;
